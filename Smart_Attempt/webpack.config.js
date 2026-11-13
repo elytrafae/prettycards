@@ -25,6 +25,7 @@ module.exports = {
         exclude: 'https://*.undercards.net/*/*',
         updateURL: `https://github.com/elytrafae/${package.name}/releases/latest/download/${package.name}.user.js`,
         downloadURL: `https://github.com/elytrafae/prettycards/releases/latest/download/prettycards.user.js`,
+        icon: 'https://raw.githubusercontent.com/MysteryHD/prettycards-assets/refs/heads/main/img/ChatBadges/PC_Staff.png',
         require: [
           'https://raw.githubusercontent.com/UCProjects/UnderScript/master/src/checkerV2.js',
         ],
@@ -33,7 +34,7 @@ module.exports = {
       },
     pretty: true
   }),
-    
+
   ],
   module: {
     rules: [
