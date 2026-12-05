@@ -122,6 +122,7 @@ function StartJoiningQueue(game_mode) {
 	if (game_mode == "ranked" && !askRanked()) {
 		return;
 	}
+	const startGame = typeof game_mode === "function" ? game_mode : gamemode_functions[game_mode];
 	//console.log("Joining Queue Button Pressed!");
 	var toast = PrettyCards_plugin.toast(
 		{
@@ -140,7 +141,7 @@ function StartJoiningQueue(game_mode) {
 		if (status == "success") {
 			//console.log("success");
 			DeckEditor.SelectSoul('#playDecks', selectedDeck.soul);
-			gamemode_functions[game_mode]();
+			startGame();
 		} else {
 			console.log("DeckEditor.ImportDeck error!");
 			PrettyCards_plugin.toast({
@@ -217,6 +218,10 @@ function InitPlay() {
 	});
 	$("#cpu-mode").each(function () {
 		this.onclick = function () {StartJoiningQueue("cpu")};
+	});
+	$("#roaring-knight-modes button").each(function () {
+		const startFight = this.onclick;
+		this.onclick = function () {StartJoiningQueue(startFight)};
 	});
 
 	ExecuteWhen("SoulSelector:decksLoaded Chat:Connected PrettyCards:onArtifacts PrettyCards:TranslationExtReady", function () {
