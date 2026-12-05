@@ -1,0 +1,12 @@
+
+.PrettyCards_StoryDeck {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	cursor: pointer;
+}
+
+.PrettyCards_StoryDeckArtifacts {
+	margin-top: 5px;
+	text-align: center;
+}

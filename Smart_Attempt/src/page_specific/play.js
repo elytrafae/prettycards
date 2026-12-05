@@ -2,7 +2,7 @@
 import {PrettyCards_plugin, settings} from "/src/libraries/underscript_checker.js";
 import {artifactDisplay} from "/src/libraries/artifact_display.js";
 import {ExecuteWhen} from "/src/libraries/pre_load/event_ensure.js";
-import {SavedDeckSelector, dummy_skin, onu_skin, GetAllDecks} from "/src/libraries/decks/deck_selector.js";
+import {SavedDeckSelector, dummy_skin, onu_skin, GetAllDecks, SaveSelectedDeck, LoadSelectedDeck} from "/src/libraries/decks/deck_selector.js";
 import {DeckEditor} from "/src/libraries/decks/deck_editor.js";
 import {utility} from "/src/libraries/utility.js";
 import {translationManager} from "../libraries/translation/translation_manager";
@@ -105,8 +105,7 @@ function SetSelectedDeck(deck) {
 		$('#PrettyCards_DeckArtifacts').append(artifactDisplay.ReturnArtifactIcon(artifact)).append(" ");
 	}
 	//console.log("Artifacts to display: ", arts, deck.artifacts);
-	window.localStorage["prettycards." + window.selfId + ".selectedPlayDeckId"] = deck.id;
-	window.localStorage["prettycards." + window.selfId + ".selectedPlayDeckSoul"] = deck.soul;
+	SaveSelectedDeck(deck);
 	playLocked = false;
 	deckSelectLocked = false;
 	
@@ -231,8 +230,7 @@ function InitPlay() {
 		
 		deckSelector.AppendTo($("#deckSelectContainer")[0]);
 		//console.log("All events matched!");
-		var deckId = Number(window.localStorage["prettycards." + window.selfId + ".selectedPlayDeckId"]);
-		var deckSoul = window.localStorage["prettycards." + window.selfId + ".selectedPlayDeckSoul"];
+		var { id: deckId, soul: deckSoul } = LoadSelectedDeck();
 		if (typeof(deckId) == "number" && typeof(deckSoul) == "string") {
 			var deck = deckSelector.getDeckBySoulAndId(deckSoul, deckId);
 			if (deck == null) {

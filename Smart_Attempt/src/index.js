@@ -85,6 +85,7 @@ import {} from "./libraries/paid_cosmetics/avatar_borders.js";
 import {InitPacks} from "./page_specific/packs.js";
 import {InitDecks} from "/src/page_specific/decks.js";
 import {InitPlay} from "/src/page_specific/play.js";
+import {InitStory} from "/src/page_specific/story.js";
 import {InitGameList} from "/src/page_specific/game_list.js";
 import {InitHub} from "/src/page_specific/hub.js";
 import {InitCrafting} from "/src/page_specific/crafting.js";
@@ -124,6 +125,8 @@ if (settings.override_decks.value()) {
 		InitDecks();
 	} else if (underscript.onPage("Play")) {
 		InitPlay();
+	} else if (underscript.onPage("Story")) {
+		InitStory();
 	} else if (underscript.onPage("GamesList")) {
 		InitGameList();
 	}

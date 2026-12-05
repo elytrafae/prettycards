@@ -223,6 +223,22 @@ function GetAllDecksOrganized() {
 	return orderedDecks;
 }
 
+function SelectedDeckKey(field) {
+	return "prettycards." + window.selfId + ".selectedPlayDeck" + field;
+}
+
+function SaveSelectedDeck(deck) {
+	window.localStorage[SelectedDeckKey("Id")] = deck.id;
+	window.localStorage[SelectedDeckKey("Soul")] = deck.soul;
+}
+
+function LoadSelectedDeck() {
+	return {
+		id: Number(window.localStorage[SelectedDeckKey("Id")]),
+		soul: window.localStorage[SelectedDeckKey("Soul")],
+	};
+}
+
 function GetFirstAvailableId(decks, soul) { // MUST BE ORDERED DECK LIST!
 	var decksForSoul = decks[soul];
 	var i = 0;
@@ -516,4 +532,4 @@ class SavedDeckSelector {
 	
 }
 
-export {SavedDeckSelector, dummy_skin, onu_skin, GetAllDecks};
+export {SavedDeckSelector, dummy_skin, onu_skin, GetAllDecks, SaveSelectedDeck, LoadSelectedDeck};
